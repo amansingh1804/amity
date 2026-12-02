@@ -255,7 +255,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const compareModal = document.getElementById("compare-modal");
   const compareCloseBtn = document.getElementById("compare-close-btn");
   const compareTableWrap = document.getElementById("compare-table-wrap");
-  const floatingWa = document.querySelector(".floating-whatsapp");
+  const floatingDock = document.querySelector(".floating-contact-dock");
 
   function getSelectedCards() {
     return Array.from(compareToggles)
@@ -271,8 +271,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (compareTray) {
       compareTray.hidden = count === 0;
     }
-    if (floatingWa) {
-      floatingWa.classList.toggle("is-raised", count > 0);
+    if (floatingDock) {
+      floatingDock.classList.toggle("is-raised", count > 0);
     }
     if (compareCount) {
       compareCount.textContent = `${count} selected`;
