@@ -1,30 +1,20 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": null,
+  "outputDirectory": "amityprograms",
   "cleanUrls": true,
   "rewrites": [
     {
-      "source": "/",
-      "destination": "/amityprograms/index.html"
-    },
-    {
-      "source": "/styles.css",
-      "destination": "/amityprograms/styles.css"
-    },
-    {
-      "source": "/script.js",
-      "destination": "/amityprograms/script.js"
-    },
-    {
-      "source": "/assets/(.*)",
-      "destination": "/amityprograms/assets/$1"
-    },
-    {
       "source": "/amityprograms",
-      "destination": "/amityprograms/index.html"
+      "destination": "/index.html"
     },
     {
       "source": "/amityprograms/",
-      "destination": "/amityprograms/index.html"
+      "destination": "/index.html"
+    },
+    {
+      "source": "/amityprograms/:path*",
+      "destination": "/:path*"
     }
   ],
   "headers": [
