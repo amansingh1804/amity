@@ -15,6 +15,18 @@
     {
       "source": "/amityprograms/:path*",
       "destination": "/:path*"
+    },
+    {
+      "source": "/amity",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/amity/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/amity/:path*",
+      "destination": "/:path*"
     }
   ],
   "headers": [
