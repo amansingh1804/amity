@@ -1657,6 +1657,23 @@ p {
    Responsive Breakpoints
    ========================================================================== */
 
+.hero-content,
+.lead-card,
+.metric-card,
+.prog-card,
+.contact-card,
+.footer-col,
+.section-header--split > div {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.prog-specs dd,
+.placeholder-copy,
+.contact-card__value {
+  overflow-wrap: anywhere;
+}
+
 @media (max-width: 1080px) {
   .main-nav,
   .header-phone {
@@ -1669,19 +1686,19 @@ p {
 
   .hero-grid,
   .contact-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .metrics-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .programmes-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .footer-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -1719,15 +1736,15 @@ p {
   }
 
   .brand-logo-primary {
-    height: 42px;
+    height: 38px;
   }
 
   .partner-logo-wrap {
-    padding: 5px 9px;
+    padding: 4px 8px;
   }
 
   .brand-logo-partner {
-    height: 22px;
+    height: 20px;
   }
 
   .nav-toggle {
@@ -1833,11 +1850,11 @@ p {
   .programmes-grid,
   .contact-cards,
   .footer-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .channel-pills {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.4rem;
   }
 
@@ -1856,24 +1873,30 @@ p {
 
   .programme-controls {
     width: 100%;
+    max-width: 100%;
     gap: 0.65rem;
   }
 
   .search-box,
   .search-box input {
     width: 100%;
+    min-width: 0;
   }
 
   .filter-tabs {
     width: 100%;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    max-width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
   }
 
   .filter-tab {
+    flex: 1 1 auto;
     justify-content: center;
-    padding: 0.5rem 0.35rem;
+    padding: 0.5rem 0.55rem;
     font-size: 0.78rem;
+    white-space: nowrap;
   }
 
   .metric-card,
