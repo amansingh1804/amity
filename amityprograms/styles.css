@@ -1906,7 +1906,7 @@ p {
   }
 
   .site-footer {
-    padding: 2.5rem 0 5rem;
+    padding: 2.5rem 0 5.5rem;
   }
 
   .footer-grid {
@@ -1927,7 +1927,8 @@ p {
   }
 
   .floating-contact-dock {
-    left: 0.9rem;
+    left: auto;
+    right: 0.9rem;
     bottom: 0.9rem;
     gap: 0.55rem;
   }
