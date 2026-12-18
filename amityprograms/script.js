@@ -475,8 +475,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   consentInput?.addEventListener("change", () => validateField(consentInput));
 
+  const GOOGLE_SCRIPT_URL = ""; // Paste your deployed Google Apps Script Web App URL here
+
   if (admissionForm) {
-    admissionForm.addEventListener("submit", (e) => {
+    admissionForm.addEventListener("submit", async (e) => {
       e.preventDefault();
 
       const valid = [
@@ -492,9 +494,37 @@ document.addEventListener("DOMContentLoaded", () => {
       const selectedChannel =
         admissionForm.querySelector('input[name="contactChannel"]:checked')?.value || "Phone Call";
 
-      // Replace this block with your MegaRyse CRM / backend API fetch() call when deploying:
-      // const payload = Object.fromEntries(new FormData(admissionForm).entries());
-      // await fetch("https://megaryse.com/api/amity-leads", { method: "POST", body: JSON.stringify(payload) });
+      const submitBtn = admissionForm.querySelector('button[type="submit"]');
+      const cityInput = document.getElementById("city");
+
+      const formBody = new URLSearchParams({
+        fullName: fullNameInput.value.trim(),
+        phone: phoneInput.value.trim(),
+        email: emailInput.value.trim(),
+        programme: programmeSelect.value,
+        city: cityInput ? cityInput.value.trim() : "",
+        contactChannel: selectedChannel,
+        consent: consentInput.checked ? "Yes" : "No",
+        pageUrl: window.location.href
+      });
+
+      if (GOOGLE_SCRIPT_URL) {
+        try {
+          if (submitBtn) submitBtn.disabled = true;
+          await fetch(GOOGLE_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            body: formBody
+          });
+        } catch (err) {
+          console.error("Lead submission error:", err);
+          if (submitBtn) submitBtn.disabled = false;
+          showToast("Could not submit right now. Please try Call or WhatsApp.");
+          return;
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+        }
+      }
 
       if (successMsg) {
         successMsg.textContent = `Thank you, ${fullNameInput.value.trim()}. Your enquiry for ${programmeSelect.value} (preferred channel: ${selectedChannel}) has been logged for MegaRyse’s admission counsellors.`;
