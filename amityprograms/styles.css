@@ -1344,6 +1344,154 @@ p {
 }
 
 /* ==========================================================================
+   Admission Process & FAQ Section
+   ========================================================================== */
+
+.process-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 3rem;
+}
+
+.process-step-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--brand-primary);
+  border-radius: var(--radius-md);
+  padding: 1.45rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s var(--ease-out), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.process-step-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-top-color: #dc2626;
+}
+
+.process-step-num {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background-color: var(--bg-indigo-soft);
+  color: var(--brand-primary);
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 0.9rem;
+}
+
+.process-step-card h3 {
+  font-size: 1.1rem;
+  color: var(--brand-dark);
+}
+
+.process-step-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.faq-block__header {
+  margin-bottom: 1.5rem;
+}
+
+.faq-block__header h3 {
+  font-size: clamp(1.45rem, 2.3vw, 1.9rem);
+  color: var(--brand-dark);
+  margin: 0;
+}
+
+.faq-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+  margin-bottom: 2.25rem;
+}
+
+.faq-item {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.faq-item:hover {
+  border-color: #c7d2fe;
+}
+
+.faq-question {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 1.1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  text-align: left;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--brand-dark);
+  cursor: pointer;
+}
+
+.faq-icon {
+  font-size: 1.35rem;
+  line-height: 1;
+  color: #dc2626;
+  flex-shrink: 0;
+}
+
+.faq-answer {
+  padding: 0 1.25rem 1.15rem;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.faq-answer p:last-child {
+  margin-bottom: 0;
+}
+
+.process-cta-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  background: linear-gradient(135deg, #06142e 0%, #141a5e 100%);
+  color: #ffffff;
+  border-radius: var(--radius-md);
+  padding: 1.75rem 2rem;
+  box-shadow: var(--shadow-md);
+}
+
+.process-cta-strip h4 {
+  color: #ffffff;
+  font-size: 1.3rem;
+  margin-bottom: 0.25rem;
+}
+
+.process-cta-strip p {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 0.94rem;
+}
+
+.process-cta-strip__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* ==========================================================================
    Contact Band
    ========================================================================== */
 
@@ -1820,8 +1968,13 @@ p {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .programmes-grid {
+  .programmes-grid,
+  .process-steps-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .faq-list {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .footer-grid {
@@ -1990,9 +2143,19 @@ p {
 
   .form-row,
   .programmes-grid,
+  .process-steps-grid,
   .contact-cards {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.9rem;
+  }
+
+  .process-cta-strip {
+    padding: 1.35rem;
+  }
+
+  .process-cta-strip__actions,
+  .process-cta-strip__actions .btn {
+    width: 100%;
   }
 
   .channel-pills {

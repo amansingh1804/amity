@@ -562,4 +562,19 @@ document.addEventListener("DOMContentLoaded", () => {
     admissionForm.hidden = false;
     formSuccess.hidden = true;
   });
+
+  // ------------------------------------------------------------------------
+  // 12. FAQ Accordion
+  // ------------------------------------------------------------------------
+  document.querySelectorAll(".faq-question").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const expanded = btn.getAttribute("aria-expanded") === "true";
+      const answer = btn.nextElementSibling;
+      const icon = btn.querySelector(".faq-icon");
+
+      btn.setAttribute("aria-expanded", String(!expanded));
+      if (answer) answer.hidden = expanded;
+      if (icon) icon.textContent = expanded ? "+" : "−";
+    });
+  });
 });
