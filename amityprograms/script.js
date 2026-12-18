@@ -475,7 +475,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   consentInput?.addEventListener("change", () => validateField(consentInput));
 
-  const GOOGLE_SCRIPT_URL = ""; // Paste your deployed Google Apps Script Web App URL here
+  const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbysFWG68L_Wep55vvKBjLO3qHMnCVkw3f8m4LeR5A_JoPvfHyyCfHlIOlSZBOVDkRPE/exec";
 
   if (admissionForm) {
     admissionForm.addEventListener("submit", async (e) => {
