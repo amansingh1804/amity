@@ -197,10 +197,18 @@ p {
   flex-shrink: 0;
 }
 
+.header-amity-wrap {
+  display: inline-flex;
+  align-items: center;
+  background-color: #ffffff;
+  padding: 7px 14px;
+  border-radius: 10px;
+}
+
 .brand-logo-primary {
   width: auto;
-  height: 58px;
-  object-fit: contain;
+  height: 34px;
+  display: block;
 }
 
 .main-nav {
@@ -1373,16 +1381,18 @@ p {
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.footer-logo-wrap--dark {
-  background-color: transparent;
-  padding: 0;
-  box-shadow: none;
+.footer-logo-wrap {
+  display: inline-flex;
+  align-items: center;
+  background-color: #ffffff;
+  padding: 9px 16px;
+  border-radius: 10px;
 }
 
-.footer-logo-wrap--dark img {
-  height: 70px;
+.footer-logo-wrap img {
+  height: 34px;
   width: auto;
-  object-fit: contain;
+  display: block;
 }
 
 .footer-disclosure {
@@ -1768,8 +1778,13 @@ p {
     display: none;
   }
 
+  .header-amity-wrap {
+    padding: 5px 10px;
+    border-radius: 8px;
+  }
+
   .brand-logo-primary {
-    height: 44px;
+    height: 24px;
   }
 
   .nav-toggle {
