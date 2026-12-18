@@ -1,32 +1,33 @@
 /* ==========================================================================
-   MegaRyse EduCntr — Modern Partner Landing Page Stylesheet
+   MegaRyse EduCntr — Amity University Online Theme Stylesheet
    Hosted at: megaryse.com/amityprograms
    ========================================================================== */
 
 :root {
-  --bg-page: #f6f8fc;
+  --bg-page: #f7f9fc;
   --bg-surface: #ffffff;
-  --bg-alt: #eef2f8;
-  --bg-indigo-soft: #eef2ff;
-  --bg-teal-soft: #f0fdfa;
+  --bg-alt: #eef3f9;
+  --bg-indigo-soft: #e8eff8;
+  --bg-gold-soft: #fef6d6;
 
-  /* MegaRyse EduCntr deep indigo-navy + distinct teal accent */
-  --brand-primary: #141a5e;
-  --brand-primary-hover: #0e1347;
-  --brand-accent: #0d9488;
-  --brand-accent-hover: #0b7d72;
-  --brand-dark: #0a0f2c;
+  /* Amity University Online crest palette: Deep Amity Navy + Signature Shield Gold */
+  --brand-primary: #002b5c;
+  --brand-primary-hover: #001d40;
+  --brand-accent: #f5c400;
+  --brand-accent-hover: #dfaf00;
+  --brand-accent-ink: #8f6300;
+  --brand-dark: #041936;
 
   --text-main: #0f172a;
   --text-muted: #475569;
   --text-light: #64748b;
 
-  --border-subtle: #e2e8f0;
-  --border-strong: #cbd5e1;
+  --border-subtle: #dde6f0;
+  --border-strong: #c2d0e0;
 
-  --warn-bg: #fffbeb;
+  --warn-bg: #fef9e7;
   --warn-border: #fde68a;
-  --warn-text: #92400e;
+  --warn-text: #854d0e;
 
   --error: #dc2626;
   --success: #059669;
@@ -35,9 +36,9 @@
   --radius-md: 16px;
   --radius-lg: 22px;
 
-  --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
-  --shadow-md: 0 12px 32px rgba(20, 26, 94, 0.08);
-  --shadow-lg: 0 22px 50px rgba(10, 15, 44, 0.16);
+  --shadow-sm: 0 2px 10px rgba(4, 25, 54, 0.05);
+  --shadow-md: 0 12px 32px rgba(0, 43, 92, 0.09);
+  --shadow-lg: 0 22px 50px rgba(4, 25, 54, 0.16);
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -150,9 +151,9 @@ p {
 
 .disclosure-badge {
   background-color: var(--brand-accent);
-  color: #ffffff;
+  color: var(--brand-dark);
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   padding: 0.22rem 0.68rem;
@@ -165,22 +166,22 @@ p {
 }
 
 /* ==========================================================================
-   Header & Navigation (Deep Navy Header for Gold MegaRyse Logo)
+   Header & Navigation (Amity Navy & Signature Gold)
    ========================================================================== */
 
 .site-header {
   position: sticky;
   top: 0;
   z-index: 40;
-  background-color: rgba(6, 20, 46, 0.96);
+  background-color: rgba(0, 34, 74, 0.96);
   backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(245, 196, 0, 0.22);
   transition: box-shadow 0.25s ease, background-color 0.25s ease;
 }
 
 .site-header.is-scrolled {
-  background-color: rgba(6, 20, 46, 0.99);
-  box-shadow: 0 10px 28px rgba(4, 12, 30, 0.28);
+  background-color: rgba(0, 27, 61, 0.99);
+  box-shadow: 0 10px 28px rgba(4, 19, 44, 0.28);
 }
 
 .header-inner {
@@ -233,7 +234,7 @@ p {
   right: 0;
   bottom: 0;
   height: 2px;
-  background-color: #f6c33b;
+  background-color: var(--brand-accent);
   border-radius: 2px;
   transform: scaleX(0);
   transform-origin: left;
@@ -300,9 +301,9 @@ p {
 }
 
 .mobile-menu {
-  background: #071632;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--brand-dark);
+  border-top: 1px solid rgba(245, 196, 0, 0.18);
+  border-bottom: 1px solid rgba(245, 196, 0, 0.18);
   padding: 1rem 0 1.25rem;
 }
 
@@ -378,18 +379,18 @@ p {
 .btn-primary {
   background-color: var(--brand-primary);
   color: #ffffff;
-  box-shadow: 0 4px 14px rgba(20, 26, 94, 0.22);
+  box-shadow: 0 4px 14px rgba(0, 43, 92, 0.24);
 }
 
 .btn-primary:hover:not(:disabled) {
   background-color: var(--brand-primary-hover);
-  box-shadow: 0 8px 22px rgba(20, 26, 94, 0.3);
+  box-shadow: 0 8px 22px rgba(0, 43, 92, 0.34);
 }
 
 .btn-outline {
   background-color: #ffffff;
   color: var(--brand-primary);
-  border-color: #c7d2fe;
+  border-color: var(--border-strong);
 }
 
 .btn-outline:hover:not(:disabled) {
@@ -397,17 +398,21 @@ p {
   border-color: var(--brand-primary);
 }
 
-.btn-accent {
-  background-color: var(--brand-accent);
-  color: #ffffff;
-  border-color: var(--brand-accent);
-  box-shadow: 0 6px 20px rgba(13, 148, 136, 0.32);
+.btn-accent,
+.btn-amity-gold {
+  background: linear-gradient(135deg, #ffd200 0%, #f5c400 100%);
+  color: var(--brand-dark);
+  border-color: #e0b000;
+  font-weight: 700;
+  box-shadow: 0 8px 22px rgba(245, 196, 0, 0.28);
 }
 
-.btn-accent:hover:not(:disabled) {
-  background-color: var(--brand-accent-hover);
-  border-color: var(--brand-accent-hover);
-  box-shadow: 0 10px 26px rgba(13, 148, 136, 0.42);
+.btn-accent:hover:not(:disabled),
+.btn-amity-gold:hover:not(:disabled) {
+  background: linear-gradient(135deg, #ffe047 0%, #ffd000 100%);
+  border-color: #ffd200;
+  color: #021229;
+  box-shadow: 0 10px 26px rgba(245, 196, 0, 0.4);
 }
 
 .btn-hero-outline {
@@ -469,14 +474,14 @@ p {
   padding: 3.5rem 0 7.75rem;
   display: flex;
   align-items: flex-end;
-  background-color: #061634;
+  background-color: var(--brand-dark);
   background-image:
     linear-gradient(
       90deg,
-      rgba(4, 14, 36, 0.54) 0%,
-      rgba(4, 14, 36, 0.36) 36%,
-      rgba(4, 14, 36, 0.1) 66%,
-      rgba(4, 14, 36, 0) 100%
+      rgba(0, 27, 61, 0.54) 0%,
+      rgba(0, 27, 61, 0.36) 36%,
+      rgba(0, 27, 61, 0.1) 66%,
+      rgba(0, 27, 61, 0) 100%
     ),
     url("./assets/amity-campus-hero.jpg");
   background-size: cover;
@@ -505,17 +510,17 @@ p {
   margin-bottom: 0;
   line-height: 1.08;
   letter-spacing: -0.025em;
-  text-shadow: 0 2px 14px rgba(4, 12, 30, 0.85), 0 4px 28px rgba(4, 12, 30, 0.55);
+  text-shadow: 0 2px 14px rgba(0, 21, 51, 0.85), 0 4px 28px rgba(0, 21, 51, 0.55);
 }
 
 .hero-accent-line {
   width: 240px;
   max-width: 100%;
-  height: 3px;
-  background: linear-gradient(90deg, #ef4444 0%, #b91c1c 100%);
+  height: 3.5px;
+  background: linear-gradient(90deg, #ffd200 0%, #f59e0b 100%);
   border-radius: 99px;
   margin: 0.95rem 0 1.1rem;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
 }
 
 .hero-subtitle {
@@ -536,25 +541,26 @@ p {
 }
 
 /* ==========================================================================
-   Hero Countdown Card
+   Hero Countdown Card (Amity Navy & Signature Gold)
    ========================================================================== */
 
 .hero-countdown-card {
   width: min(350px, 100%);
   background-color: rgba(255, 255, 255, 0.97);
   color: var(--text-main);
-  border: 2px solid #b91c1c;
+  border: 2px solid var(--brand-primary);
+  border-top: 4px solid var(--brand-accent);
   border-radius: 18px;
   padding: 0 1.35rem 1.35rem;
   text-align: center;
-  box-shadow: 0 20px 45px rgba(4, 12, 30, 0.35);
+  box-shadow: 0 22px 48px rgba(4, 19, 44, 0.36);
   flex-shrink: 0;
 }
 
 .countdown-ribbon {
   display: inline-block;
-  background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
-  color: #ffffff;
+  background: linear-gradient(135deg, #002b5c 0%, #001a3a 100%);
+  color: #ffd200;
   font-family: var(--font-heading);
   font-size: 0.74rem;
   font-weight: 700;
@@ -567,9 +573,9 @@ p {
 
 .countdown-title {
   font-family: var(--font-heading);
-  font-size: 1.05rem;
+  font-size: 1.06rem;
   font-weight: 700;
-  color: #b91c1c;
+  color: var(--brand-primary);
   margin: 0 0 0.85rem;
 }
 
@@ -593,48 +599,39 @@ p {
   place-items: center;
   width: 52px;
   height: 48px;
-  background: linear-gradient(180deg, #27272a 0%, #111827 100%);
+  background: linear-gradient(180deg, #003570 0%, #001d42 100%);
   color: #ffffff;
+  border-bottom: 2px solid var(--brand-accent);
   font-family: var(--font-heading);
   font-size: 1.35rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   border-radius: 10px;
-  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.22);
+  box-shadow: 0 4px 12px rgba(0, 43, 92, 0.24);
 }
 
 .countdown-label {
   font-size: 0.65rem;
   font-weight: 700;
   letter-spacing: 0.06em;
-  color: var(--text-main);
+  color: var(--brand-primary);
 }
 
 .countdown-sep {
   font-family: var(--font-heading);
   font-size: 1.25rem;
   font-weight: 700;
-  color: #334155;
+  color: var(--brand-primary);
   line-height: 46px;
 }
 
-.btn-crimson {
-  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
-  color: #ffffff;
-  border-color: #b91c1c;
+.hero-countdown-card .btn-amity-gold {
   padding: 0.82rem 1.25rem;
   font-size: 0.96rem;
-  font-weight: 700;
-  box-shadow: 0 8px 20px rgba(185, 28, 28, 0.3);
-}
-
-.btn-crimson:hover:not(:disabled) {
-  background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
-  box-shadow: 0 10px 24px rgba(185, 28, 28, 0.4);
 }
 
 /* ==========================================================================
-   Overlapping 4 Crimson Credential Cards & New Counselling Section
+   Overlapping 4 Amity Navy & Gold Credential Cards & Counselling Section
    ========================================================================== */
 
 .highlights-overlap-section {
@@ -649,11 +646,12 @@ p {
   margin-top: 0;
 }
 
-.metric-card--crimson {
-  background: linear-gradient(155deg, #e11d48 0%, #b91c1c 100%);
+.metric-card--amity {
+  background: linear-gradient(155deg, #003570 0%, #001e45 100%);
   color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow: 0 18px 36px rgba(185, 28, 28, 0.25);
+  border: 1px solid rgba(245, 196, 0, 0.28);
+  border-top: 4px solid var(--brand-accent);
+  box-shadow: 0 18px 36px rgba(0, 33, 71, 0.28);
 }
 
 .metric-badge {
@@ -667,26 +665,26 @@ p {
   min-height: 148px;
 }
 
-.metric-card--crimson:hover {
+.metric-card--amity:hover {
   transform: translateY(-5px);
-  box-shadow: 0 24px 44px rgba(185, 28, 28, 0.34);
-  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 24px 44px rgba(0, 33, 71, 0.36);
+  border-color: var(--brand-accent);
 }
 
-.metric-card--crimson .metric-icon {
+.metric-card--amity .metric-icon {
   width: 52px;
   height: 52px;
   border-radius: 14px;
-  background-color: rgba(255, 255, 255, 0.16);
-  color: #ffffff;
+  background-color: rgba(245, 196, 0, 0.16);
+  color: #ffd200;
 }
 
-.metric-card--crimson:hover .metric-icon {
-  background-color: #ffffff;
-  color: #b91c1c;
+.metric-card--amity:hover .metric-icon {
+  background-color: var(--brand-accent);
+  color: var(--brand-dark);
 }
 
-.metric-card--crimson h3 {
+.metric-card--amity h3 {
   color: #ffffff;
   font-size: 1.08rem;
   margin: 0;
@@ -733,10 +731,11 @@ p {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background-color: #fee2e2;
-  color: #b91c1c;
+  background-color: var(--bg-gold-soft);
+  border: 1px solid #fde68a;
+  color: var(--brand-primary);
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 800;
   display: inline-grid;
   place-items: center;
   flex-shrink: 0;
@@ -745,7 +744,7 @@ p {
 .aggregator-callout {
   background-color: #ffffff;
   border: 1px solid var(--border-subtle);
-  border-left: 4px solid #dc2626;
+  border-left: 4px solid var(--brand-accent);
   border-radius: var(--radius-sm);
   padding: 1rem 1.15rem;
   font-size: 0.9rem;
@@ -790,7 +789,7 @@ p {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--brand-accent);
+  color: var(--brand-accent-ink);
   margin-bottom: 0.3rem;
 }
 
@@ -851,7 +850,7 @@ p {
 .form-group select:focus {
   outline: none;
   border-color: var(--brand-primary);
-  box-shadow: 0 0 0 3px rgba(20, 26, 94, 0.14);
+  box-shadow: 0 0 0 3px rgba(0, 43, 92, 0.14);
 }
 
 .form-group input.is-invalid,
@@ -988,12 +987,12 @@ p {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.07em;
-  color: var(--brand-accent);
+  color: var(--brand-accent-ink);
   margin-bottom: 0.45rem;
 }
 
 .section-eyebrow--light {
-  color: #5eead4;
+  color: #ffd200;
 }
 
 .section-header h2 {
@@ -1025,7 +1024,7 @@ p {
 .metric-card:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-md);
-  border-color: #c7d2fe;
+  border-color: var(--brand-accent);
 }
 
 .metric-card__top {
@@ -1117,7 +1116,7 @@ p {
 .search-box input:focus {
   outline: none;
   border-color: var(--brand-primary);
-  box-shadow: 0 0 0 3px rgba(20, 26, 94, 0.1);
+  box-shadow: 0 0 0 3px rgba(0, 43, 92, 0.12);
 }
 
 .filter-tabs {
@@ -1195,14 +1194,14 @@ p {
 .prog-card:hover {
   transform: translateY(-5px);
   box-shadow: var(--shadow-md);
-  border-color: #c7d2fe;
+  border-color: #93b4db;
   border-top-color: var(--brand-accent);
 }
 
 .prog-card.is-highlighted {
   border-color: var(--brand-accent);
   border-top-color: var(--brand-accent);
-  box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.18), var(--shadow-md);
+  box-shadow: 0 0 0 4px rgba(245, 196, 0, 0.25), var(--shadow-md);
 }
 
 .prog-card[hidden] {
@@ -1228,13 +1227,15 @@ p {
 }
 
 .level-badge--pg {
-  background-color: #ccfbf1;
-  color: #115e59;
+  background-color: var(--bg-gold-soft);
+  color: #785000;
+  border: 1px solid #fde68a;
 }
 
 .level-badge--ug {
-  background-color: #e0e7ff;
-  color: #1e3a8a;
+  background-color: var(--bg-indigo-soft);
+  color: var(--brand-primary);
+  border: 1px solid #c5d6ec;
 }
 
 .compare-check {
@@ -1367,7 +1368,7 @@ p {
 .process-step-card:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-md);
-  border-top-color: #dc2626;
+  border-top-color: var(--brand-accent);
 }
 
 .process-step-num {
@@ -1376,8 +1377,8 @@ p {
   width: 40px;
   height: 40px;
   border-radius: 11px;
-  background-color: var(--bg-indigo-soft);
-  color: var(--brand-primary);
+  background-color: var(--brand-primary);
+  color: #ffd200;
   font-family: var(--font-heading);
   font-size: 0.95rem;
   font-weight: 700;
@@ -1423,7 +1424,7 @@ p {
 }
 
 .faq-item:hover {
-  border-color: #c7d2fe;
+  border-color: #93b4db;
 }
 
 .faq-question {
@@ -1446,7 +1447,7 @@ p {
 .faq-icon {
   font-size: 1.35rem;
   line-height: 1;
-  color: #dc2626;
+  color: var(--brand-primary);
   flex-shrink: 0;
 }
 
@@ -1466,7 +1467,8 @@ p {
   justify-content: space-between;
   gap: 1.5rem;
   flex-wrap: wrap;
-  background: linear-gradient(135deg, #06142e 0%, #141a5e 100%);
+  background: linear-gradient(135deg, #002b5c 0%, #041936 100%);
+  border-left: 4px solid var(--brand-accent);
   color: #ffffff;
   border-radius: var(--radius-md);
   padding: 1.75rem 2rem;
@@ -1496,7 +1498,7 @@ p {
    ========================================================================== */
 
 .contact-band {
-  background: linear-gradient(135deg, #0a0f2c 0%, #141a5e 58%, #0f4c5c 100%);
+  background: linear-gradient(135deg, #041936 0%, #002b5c 60%, #093b75 100%);
   color: #ffffff;
 }
 
@@ -1547,15 +1549,15 @@ p {
 .contact-card:hover {
   transform: translateY(-3px);
   background-color: rgba(255, 255, 255, 0.14);
-  border-color: rgba(94, 234, 212, 0.45);
+  border-color: rgba(245, 196, 0, 0.55);
 }
 
 .contact-card__icon {
   width: 42px;
   height: 42px;
   border-radius: 12px;
-  background-color: rgba(255, 255, 255, 0.14);
-  color: #5eead4;
+  background-color: rgba(245, 196, 0, 0.16);
+  color: #ffd200;
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -1577,7 +1579,7 @@ p {
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #99f6e4;
+  color: #ffd200;
   font-weight: 700;
 }
 
@@ -1594,7 +1596,7 @@ p {
    ========================================================================== */
 
 .site-footer {
-  background-color: #070b1e;
+  background-color: #04152c;
   color: #cbd5e1;
   padding: 3.75rem 0 2rem;
   border-top: 3px solid var(--brand-accent);
@@ -1656,7 +1658,7 @@ p {
 }
 
 .footer-list a:hover {
-  color: #5eead4;
+  color: #ffd200;
   transform: translateX(3px);
 }
 
@@ -1681,7 +1683,7 @@ p {
 }
 
 .footer-contact-list a:hover {
-  color: #5eead4;
+  color: #ffd200;
 }
 
 .footer-bottom {
@@ -1716,7 +1718,7 @@ p {
 .back-to-top:hover {
   background-color: var(--brand-accent);
   border-color: var(--brand-accent);
-  color: #ffffff;
+  color: var(--brand-dark);
   transform: translateY(-2px);
 }
 
@@ -1730,12 +1732,12 @@ p {
   right: 0;
   bottom: 0;
   z-index: 48;
-  background-color: rgba(10, 15, 44, 0.96);
+  background-color: rgba(4, 25, 54, 0.96);
   backdrop-filter: blur(10px);
   color: #ffffff;
   border-top: 2px solid var(--brand-accent);
   padding: 0.85rem 0;
-  box-shadow: 0 -10px 30px rgba(10, 15, 44, 0.25);
+  box-shadow: 0 -10px 30px rgba(4, 25, 54, 0.28);
 }
 
 .compare-tray[hidden] {
@@ -1758,7 +1760,7 @@ p {
 }
 
 .compare-tray__info strong {
-  color: #5eead4;
+  color: #ffd200;
 }
 
 .compare-tray__info span {
@@ -1903,7 +1905,8 @@ p {
 
 .floating-circle--call {
   background-color: var(--brand-primary);
-  box-shadow: 0 8px 22px rgba(20, 26, 94, 0.4);
+  border-color: #ffd200;
+  box-shadow: 0 8px 22px rgba(0, 43, 92, 0.42);
 }
 
 .floating-circle--call:hover {
@@ -2041,9 +2044,9 @@ p {
     background-image:
       linear-gradient(
         180deg,
-        rgba(4, 14, 36, 0.45) 0%,
-        rgba(4, 14, 36, 0.34) 55%,
-        rgba(4, 14, 36, 0.45) 100%
+        rgba(0, 27, 61, 0.45) 0%,
+        rgba(0, 27, 61, 0.34) 55%,
+        rgba(0, 27, 61, 0.45) 100%
       ),
       url("./assets/amity-campus-hero.jpg");
     background-position: center center;
@@ -2109,12 +2112,12 @@ p {
     gap: 0.6rem;
   }
 
-  .metric-card--crimson .metric-icon {
+  .metric-card--amity .metric-icon {
     width: 44px;
     height: 44px;
   }
 
-  .metric-card--crimson h3 {
+  .metric-card--amity h3 {
     font-size: 0.92rem;
   }
 
