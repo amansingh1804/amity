@@ -452,28 +452,26 @@ p {
 }
 
 /* ==========================================================================
-   Hero Section (Reference Layout + Campus Image + Amity Logo Only)
+   Hero Section (Full Campus Image + 85% Reduced Shadow + Half-Overlap Badges)
    ========================================================================== */
 
 .hero {
   position: relative;
-  min-height: 560px;
-  padding: 3.75rem 0 7rem;
+  min-height: clamp(500px, 50vw, 760px);
+  padding: 3.5rem 0 7.75rem;
   display: flex;
   align-items: center;
   background-color: #061634;
   background-image:
     linear-gradient(
       90deg,
-      #061634 0%,
-      #061634 34%,
-      rgba(6, 22, 52, 0.9) 50%,
-      rgba(6, 22, 52, 0.32) 76%,
-      rgba(6, 22, 52, 0.14) 100%
+      rgba(6, 22, 52, 0.22) 0%,
+      rgba(6, 22, 52, 0.12) 45%,
+      rgba(6, 22, 52, 0.03) 100%
     ),
     url("./assets/amity-campus-hero.jpg");
   background-size: cover;
-  background-position: right center;
+  background-position: center center;
   background-repeat: no-repeat;
   color: #ffffff;
 }
@@ -492,7 +490,7 @@ p {
   background-color: #ffffff;
   padding: 10px 16px;
   border-radius: 10px;
-  margin-bottom: 1.4rem;
+  margin-bottom: 1.3rem;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
 }
 
@@ -509,6 +507,7 @@ p {
   margin-bottom: 0;
   line-height: 1.08;
   letter-spacing: -0.025em;
+  text-shadow: 0 2px 16px rgba(4, 12, 30, 0.78);
 }
 
 .hero-accent-line {
@@ -522,25 +521,28 @@ p {
 
 .hero-subtitle {
   font-size: clamp(1.15rem, 1.8vw, 1.55rem);
-  font-weight: 400;
-  color: #e2e8f0;
+  font-weight: 500;
+  color: #ffffff;
   line-height: 1.38;
   max-width: 34ch;
-  margin-bottom: 1.65rem;
+  margin-bottom: 1.5rem;
+  text-shadow: 0 2px 12px rgba(4, 12, 30, 0.75);
 }
 
 .hero-ctas {
   display: flex;
   flex-wrap: wrap;
   gap: 0.9rem;
-  margin-bottom: 1.15rem;
+  margin-bottom: 1rem;
 }
 
 .hero-aggregator-note {
   margin: 0;
   font-size: 0.86rem;
-  color: #cbd5e1;
+  font-weight: 500;
+  color: #f8fafc;
   max-width: 52ch;
+  text-shadow: 0 1px 10px rgba(4, 12, 30, 0.85);
 }
 
 /* ==========================================================================
@@ -550,12 +552,13 @@ p {
 .highlights-overlap-section {
   position: relative;
   z-index: 10;
+  margin-top: -74px;
   padding: 0 0 3.25rem;
-  background-color: var(--bg-page);
+  background: linear-gradient(to bottom, transparent 0, transparent 74px, var(--bg-page) 74px);
 }
 
 .metrics-grid--overlap {
-  margin-top: -58px;
+  margin-top: 0;
 }
 
 .metric-card--crimson {
@@ -573,7 +576,7 @@ p {
   text-align: center;
   gap: 0.85rem;
   padding: 1.55rem 1.25rem;
-  min-height: 142px;
+  min-height: 148px;
 }
 
 .metric-card--crimson:hover {
@@ -1777,13 +1780,13 @@ p {
 
   .hero {
     min-height: auto;
-    padding: 1.75rem 0 2.25rem;
+    padding: 1.75rem 0 4.75rem;
     background-image:
       linear-gradient(
         180deg,
-        rgba(6, 22, 52, 0.92) 0%,
-        rgba(6, 22, 52, 0.84) 55%,
-        rgba(6, 22, 52, 0.92) 100%
+        rgba(6, 22, 52, 0.28) 0%,
+        rgba(6, 22, 52, 0.16) 55%,
+        rgba(6, 22, 52, 0.28) 100%
       ),
       url("./assets/amity-campus-hero.jpg");
     background-position: center center;
@@ -1830,7 +1833,9 @@ p {
   }
 
   .highlights-overlap-section {
-    padding: 1.25rem 0 2rem;
+    margin-top: -56px;
+    padding: 0 0 2rem;
+    background: linear-gradient(to bottom, transparent 0, transparent 56px, var(--bg-page) 56px);
   }
 
   .metrics-grid--overlap {
