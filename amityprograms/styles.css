@@ -2002,25 +2002,34 @@ p {
 
   .hero-countdown-inline {
     width: 100%;
+    flex-wrap: nowrap;
     justify-content: space-between;
-    gap: 0.45rem 0.65rem;
-    padding: 0.48rem 0.72rem;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.5rem 0.75rem;
     margin-bottom: 0.95rem;
   }
 
   .hero-countdown-inline__label {
-    font-size: 0.7rem;
+    font-size: 0.68rem;
+    line-height: 1.28;
+    white-space: normal;
+  }
+
+  .countdown-timer {
+    flex-shrink: 0;
+    gap: 0.22rem;
   }
 
   .countdown-box {
-    width: 31px;
-    height: 28px;
-    font-size: 0.85rem;
+    width: 30px;
+    height: 27px;
+    font-size: 0.84rem;
   }
 
   .countdown-sep {
-    line-height: 26px;
-    font-size: 0.82rem;
+    line-height: 25px;
+    font-size: 0.8rem;
   }
 
   .hero-ctas {
@@ -2207,6 +2216,12 @@ p {
 }
 
 @media (max-width: 359px) {
+  .hero-countdown-inline {
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+  }
+
   .hero-ctas {
     grid-template-columns: 1fr;
   }
