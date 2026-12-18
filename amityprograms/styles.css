@@ -2007,65 +2007,123 @@ p {
   }
 
   .hero {
+    position: relative;
     min-height: auto;
-    padding: 1.75rem 0 4.75rem;
+    padding: 40vw 0 4.25rem;
+    display: block;
+    background: linear-gradient(180deg, #041936 0%, #002b5c 100%);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    aspect-ratio: 2 / 1;
     background-image:
       linear-gradient(
         180deg,
-        rgba(0, 27, 61, 0.45) 0%,
-        rgba(0, 27, 61, 0.34) 55%,
-        rgba(0, 27, 61, 0.45) 100%
+        rgba(4, 25, 54, 0.04) 0%,
+        rgba(4, 25, 54, 0.14) 55%,
+        rgba(4, 25, 54, 0.8) 85%,
+        #041936 100%
       ),
       url("./assets/amity-campus-hero.jpg");
-    background-position: center center;
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .hero-container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    gap: 1.15rem;
+  }
+
+  .hero-content {
+    padding-bottom: 0;
+    width: 100%;
   }
 
   .hero-title {
-    font-size: 1.95rem;
-    line-height: 1.12;
+    font-size: clamp(1.75rem, 6.8vw, 2.2rem);
+    line-height: 1.1;
   }
 
   .hero-accent-line {
-    width: 170px;
-    margin: 0.7rem 0 0.8rem;
+    width: 120px;
+    height: 3px;
+    margin: 0.65rem 0 0.7rem;
   }
 
   .hero-subtitle {
-    font-size: 1.04rem;
-    margin-bottom: 1.15rem;
+    font-size: 0.98rem;
+    color: #e2e8f0;
+    margin-bottom: 1.05rem;
   }
 
   .hero-ctas {
-    flex-direction: column;
-    gap: 0.55rem;
-    margin-bottom: 0.9rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+    margin-bottom: 0;
   }
 
   .hero-ctas .btn {
     width: 100%;
-    padding: 0.78rem 1rem;
-    font-size: 0.94rem;
+    padding: 0.76rem 0.45rem;
+    font-size: clamp(0.78rem, 3.3vw, 0.88rem);
+    white-space: nowrap;
   }
 
   .hero-countdown-card {
     width: 100%;
-    padding: 0 1rem 1.1rem;
+    padding: 0 1rem 1rem;
+    border-radius: 16px;
+  }
+
+  .countdown-ribbon {
+    font-size: 0.68rem;
+    padding: 0.3rem 0.95rem 0.35rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .countdown-title {
+    font-size: 0.98rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .countdown-timer {
+    gap: 0.35rem;
+    margin-bottom: 0.9rem;
   }
 
   .countdown-box {
-    width: 48px;
-    height: 44px;
-    font-size: 1.2rem;
+    width: 46px;
+    height: 42px;
+    font-size: 1.15rem;
+    border-radius: 9px;
   }
 
   .countdown-sep {
-    line-height: 42px;
+    line-height: 40px;
+    font-size: 1.1rem;
+  }
+
+  .hero-countdown-card .btn-amity-gold {
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
   }
 
   .highlights-overlap-section {
-    margin-top: -56px;
+    margin-top: -40px;
     padding: 0 0 2rem;
-    background: linear-gradient(to bottom, transparent 0, transparent 56px, var(--bg-page) 56px);
+    background: linear-gradient(to bottom, transparent 0, transparent 40px, var(--bg-page) 40px);
   }
 
   .metrics-grid--overlap {
@@ -2228,5 +2286,17 @@ p {
   .floating-circle {
     width: 48px;
     height: 48px;
+  }
+}
+
+@media (max-width: 359px) {
+  .hero-ctas {
+    grid-template-columns: 1fr;
+  }
+
+  .countdown-box {
+    width: 42px;
+    height: 38px;
+    font-size: 1.05rem;
   }
 }
