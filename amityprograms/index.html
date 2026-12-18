@@ -86,7 +86,7 @@
   </header>
 
   <main>
-    <!-- Hero Section (Campus Image + Soft Text Shadow + Countdown Card) -->
+    <!-- Hero Section (Campus Image + Soft Text Shadow) -->
     <section class="hero" aria-labelledby="hero-heading">
       <div class="container hero-container">
         <div class="hero-content" data-reveal="up">
@@ -105,36 +105,6 @@
             <a href="#programmes" class="btn btn-hero-outline btn-lg">Explore Programmes</a>
           </div>
         </div>
-
-        <!-- Daily-Resetting Random Countdown Card -->
-        <aside class="hero-countdown-card" aria-label="Counselling Slot Countdown" data-reveal="up" data-reveal-delay="120">
-          <div class="countdown-ribbon">Counselling Slots</div>
-          <p class="countdown-title">Applications Closing Soon</p>
-
-          <div class="countdown-timer" role="timer" aria-live="off">
-            <div class="countdown-unit">
-              <span class="countdown-box" id="cd-days">01</span>
-              <span class="countdown-label">DAYS</span>
-            </div>
-            <span class="countdown-sep" aria-hidden="true">:</span>
-            <div class="countdown-unit">
-              <span class="countdown-box" id="cd-hours">18</span>
-              <span class="countdown-label">HRS</span>
-            </div>
-            <span class="countdown-sep" aria-hidden="true">:</span>
-            <div class="countdown-unit">
-              <span class="countdown-box" id="cd-mins">42</span>
-              <span class="countdown-label">MIN</span>
-            </div>
-            <span class="countdown-sep" aria-hidden="true">:</span>
-            <div class="countdown-unit">
-              <span class="countdown-box" id="cd-secs">19</span>
-              <span class="countdown-label">SEC</span>
-            </div>
-          </div>
-
-          <a href="#counselling-form" class="btn btn-amity-gold btn-block">Book your Slot Now!</a>
-        </aside>
       </div>
     </section>
 
@@ -840,6 +810,35 @@
           <p class="footer-disclosure">
             <strong>We are not direct partners and we are aggregators.</strong> Independent admission counselling by MegaRyse EduCntr.
           </p>
+
+          <!-- Compact Daily-Resetting Random Countdown -->
+          <div class="footer-countdown" aria-label="Counselling Slot Countdown">
+            <div class="footer-countdown__head">
+              <span class="footer-countdown__title">Applications Closing Soon</span>
+              <a href="#counselling-form" class="footer-countdown__cta">Book Slot &rarr;</a>
+            </div>
+            <div class="countdown-timer countdown-timer--compact" role="timer" aria-live="off">
+              <div class="countdown-unit">
+                <span class="countdown-box" id="cd-days">01</span>
+                <span class="countdown-label">DAYS</span>
+              </div>
+              <span class="countdown-sep" aria-hidden="true">:</span>
+              <div class="countdown-unit">
+                <span class="countdown-box" id="cd-hours">18</span>
+                <span class="countdown-label">HRS</span>
+              </div>
+              <span class="countdown-sep" aria-hidden="true">:</span>
+              <div class="countdown-unit">
+                <span class="countdown-box" id="cd-mins">42</span>
+                <span class="countdown-label">MIN</span>
+              </div>
+              <span class="countdown-sep" aria-hidden="true">:</span>
+              <div class="countdown-unit">
+                <span class="countdown-box" id="cd-secs">19</span>
+                <span class="countdown-label">SEC</span>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div class="footer-col">

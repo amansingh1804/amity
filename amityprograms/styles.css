@@ -541,93 +541,94 @@ p {
 }
 
 /* ==========================================================================
-   Hero Countdown Card (Amity Navy & Signature Gold)
+   Compact Footer Countdown Widget (Amity Navy & Signature Gold)
    ========================================================================== */
 
-.hero-countdown-card {
-  width: min(350px, 100%);
-  background-color: rgba(255, 255, 255, 0.97);
-  color: var(--text-main);
-  border: 2px solid var(--brand-primary);
-  border-top: 4px solid var(--brand-accent);
-  border-radius: 18px;
-  padding: 0 1.35rem 1.35rem;
-  text-align: center;
-  box-shadow: 0 22px 48px rgba(4, 19, 44, 0.36);
-  flex-shrink: 0;
+.footer-countdown {
+  margin-top: 1.15rem;
+  max-width: 280px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(245, 196, 0, 0.32);
+  border-radius: 12px;
+  padding: 0.72rem 0.85rem;
 }
 
-.countdown-ribbon {
-  display: inline-block;
-  background: linear-gradient(135deg, #002b5c 0%, #001a3a 100%);
-  color: #ffd200;
+.footer-countdown__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
+}
+
+.footer-countdown__title {
   font-family: var(--font-heading);
   font-size: 0.74rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  padding: 0.38rem 1.15rem 0.45rem;
-  border-radius: 0 0 10px 10px;
-  margin-bottom: 0.85rem;
+  letter-spacing: 0.04em;
+  color: #ffd200;
 }
 
-.countdown-title {
-  font-family: var(--font-heading);
-  font-size: 1.06rem;
+.footer-countdown__cta {
+  font-size: 0.74rem;
   font-weight: 700;
-  color: var(--brand-primary);
-  margin: 0 0 0.85rem;
+  color: #041936;
+  background: linear-gradient(135deg, #ffd200 0%, #f5c400 100%);
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: transform 0.2s var(--ease-out), filter 0.2s ease;
+}
+
+.footer-countdown__cta:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
 }
 
 .countdown-timer {
   display: flex;
   align-items: flex-start;
-  justify-content: center;
-  gap: 0.4rem;
-  margin-bottom: 1.1rem;
+  justify-content: flex-start;
+  gap: 0.32rem;
 }
 
 .countdown-unit {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.32rem;
+  gap: 0.2rem;
 }
 
 .countdown-box {
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 48px;
+  width: 38px;
+  height: 34px;
   background: linear-gradient(180deg, #003570 0%, #001d42 100%);
   color: #ffffff;
   border-bottom: 2px solid var(--brand-accent);
   font-family: var(--font-heading);
-  font-size: 1.35rem;
+  font-size: 0.98rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  border-radius: 10px;
-  box-shadow: 0 4px 12px rgba(0, 43, 92, 0.24);
+  border-radius: 8px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
 }
 
 .countdown-label {
-  font-size: 0.65rem;
+  font-size: 0.56rem;
   font-weight: 700;
   letter-spacing: 0.06em;
-  color: var(--brand-primary);
+  color: #cbd5e1;
 }
 
 .countdown-sep {
   font-family: var(--font-heading);
-  font-size: 1.25rem;
+  font-size: 0.95rem;
   font-weight: 700;
-  color: var(--brand-primary);
-  line-height: 46px;
-}
-
-.hero-countdown-card .btn-amity-gold {
-  padding: 0.82rem 1.25rem;
-  font-size: 0.96rem;
+  color: #ffd200;
+  line-height: 32px;
 }
 
 /* ==========================================================================
@@ -1926,10 +1927,6 @@ p {
     align-items: flex-start;
   }
 
-  .hero-countdown-card {
-    width: min(360px, 100%);
-  }
-
   .counselling-grid,
   .contact-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -2081,43 +2078,8 @@ p {
     white-space: nowrap;
   }
 
-  .hero-countdown-card {
-    width: 100%;
-    padding: 0 1rem 1rem;
-    border-radius: 16px;
-  }
-
-  .countdown-ribbon {
-    font-size: 0.68rem;
-    padding: 0.3rem 0.95rem 0.35rem;
-    margin-bottom: 0.6rem;
-  }
-
-  .countdown-title {
-    font-size: 0.98rem;
-    margin-bottom: 0.7rem;
-  }
-
-  .countdown-timer {
-    gap: 0.35rem;
-    margin-bottom: 0.9rem;
-  }
-
-  .countdown-box {
-    width: 46px;
-    height: 42px;
-    font-size: 1.15rem;
-    border-radius: 9px;
-  }
-
-  .countdown-sep {
-    line-height: 40px;
-    font-size: 1.1rem;
-  }
-
-  .hero-countdown-card .btn-amity-gold {
-    padding: 0.75rem 1rem;
-    font-size: 0.9rem;
+  .footer-countdown {
+    max-width: 280px;
   }
 
   .highlights-overlap-section {
@@ -2292,11 +2254,5 @@ p {
 @media (max-width: 359px) {
   .hero-ctas {
     grid-template-columns: 1fr;
-  }
-
-  .countdown-box {
-    width: 42px;
-    height: 38px;
-    font-size: 1.05rem;
   }
 }
