@@ -577,6 +577,65 @@ p {
   line-height: 28px;
 }
 
+@media (min-width: 1081px) {
+  .hero-container {
+    position: relative;
+  }
+
+  .hero-subtitle {
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-countdown-inline {
+    position: absolute;
+    right: 3.75rem;
+    bottom: 0.75rem;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.65rem;
+    margin-bottom: 0;
+    padding: 1rem 1.4rem;
+    border-radius: 16px;
+    border-width: 1.5px;
+    border-color: rgba(245, 196, 0, 0.55);
+    background-color: rgba(4, 25, 54, 0.82);
+    box-shadow: 0 18px 40px rgba(4, 19, 44, 0.42);
+  }
+
+  .hero-countdown-inline__label {
+    font-size: 0.88rem;
+    letter-spacing: 0.08em;
+  }
+
+  .hero-countdown-inline .countdown-timer {
+    justify-content: center;
+    gap: 0.45rem;
+  }
+
+  .hero-countdown-inline .countdown-box {
+    width: 48px;
+    height: 44px;
+    font-size: 1.3rem;
+    border-radius: 9px;
+  }
+
+  .hero-countdown-inline .countdown-label {
+    font-size: 0.62rem;
+  }
+
+  .hero-countdown-inline .countdown-sep {
+    font-size: 1.15rem;
+    line-height: 42px;
+  }
+}
+
+@media (min-width: 1620px) {
+  .hero-countdown-inline {
+    right: 0;
+  }
+}
+
 /* ==========================================================================
    Overlapping 4 Amity Navy & Gold Credential Cards & Counselling Section
    ========================================================================== */
