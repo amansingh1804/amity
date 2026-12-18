@@ -129,43 +129,6 @@ p {
 }
 
 /* ==========================================================================
-   Top Mandatory Disclosure Bar (Clearly visible, not hidden in footer)
-   ========================================================================== */
-
-.disclosure-bar {
-  background-color: var(--brand-dark);
-  color: #f8fafc;
-  padding: 0.55rem 0;
-  font-size: 0.86rem;
-  border-bottom: 2px solid var(--brand-accent);
-}
-
-.disclosure-bar__inner {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-  text-align: center;
-}
-
-.disclosure-badge {
-  background-color: var(--brand-accent);
-  color: var(--brand-dark);
-  font-size: 0.72rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 0.22rem 0.68rem;
-  border-radius: 999px;
-}
-
-.disclosure-bar__text {
-  margin: 0;
-  color: #e2e8f0;
-}
-
-/* ==========================================================================
    Header & Navigation (Amity Navy & Signature Gold)
    ========================================================================== */
 
@@ -529,7 +492,7 @@ p {
   color: #ffffff;
   line-height: 1.38;
   max-width: 34ch;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.15rem;
   text-shadow: 0 2px 12px rgba(4, 12, 30, 0.85), 0 4px 22px rgba(4, 12, 30, 0.5);
 }
 
@@ -541,83 +504,66 @@ p {
 }
 
 /* ==========================================================================
-   Compact Footer Countdown Widget (Amity Navy & Signature Gold)
+   Compact Inline Hero Countdown Strip (Amity Navy & Signature Gold)
    ========================================================================== */
 
-.footer-countdown {
-  margin-top: 1.15rem;
-  max-width: 280px;
-  background-color: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(245, 196, 0, 0.32);
-  border-radius: 12px;
-  padding: 0.72rem 0.85rem;
-}
-
-.footer-countdown__head {
-  display: flex;
+.hero-countdown-inline {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-bottom: 0.55rem;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.9rem;
+  max-width: 100%;
+  background-color: rgba(4, 25, 54, 0.74);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(245, 196, 0, 0.42);
+  border-radius: 12px;
+  padding: 0.52rem 0.85rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 10px 26px rgba(4, 19, 44, 0.28);
 }
 
-.footer-countdown__title {
+.hero-countdown-inline__label {
   font-family: var(--font-heading);
-  font-size: 0.74rem;
+  font-size: 0.76rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   color: #ffd200;
-}
-
-.footer-countdown__cta {
-  font-size: 0.74rem;
-  font-weight: 700;
-  color: #041936;
-  background: linear-gradient(135deg, #ffd200 0%, #f5c400 100%);
-  padding: 0.2rem 0.55rem;
-  border-radius: 999px;
   white-space: nowrap;
-  transition: transform 0.2s var(--ease-out), filter 0.2s ease;
-}
-
-.footer-countdown__cta:hover {
-  transform: translateY(-1px);
-  filter: brightness(1.06);
 }
 
 .countdown-timer {
   display: flex;
   align-items: flex-start;
   justify-content: flex-start;
-  gap: 0.32rem;
+  gap: 0.28rem;
 }
 
 .countdown-unit {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.2rem;
+  gap: 0.16rem;
 }
 
 .countdown-box {
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 34px;
+  width: 34px;
+  height: 30px;
   background: linear-gradient(180deg, #003570 0%, #001d42 100%);
   color: #ffffff;
   border-bottom: 2px solid var(--brand-accent);
   font-family: var(--font-heading);
-  font-size: 0.98rem;
+  font-size: 0.92rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  border-radius: 8px;
+  border-radius: 7px;
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
 }
 
 .countdown-label {
-  font-size: 0.56rem;
+  font-size: 0.52rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   color: #cbd5e1;
@@ -625,10 +571,10 @@ p {
 
 .countdown-sep {
   font-family: var(--font-heading);
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   font-weight: 700;
   color: #ffd200;
-  line-height: 32px;
+  line-height: 28px;
 }
 
 /* ==========================================================================
@@ -1965,16 +1911,6 @@ p {
     padding-inline: 1rem;
   }
 
-  .disclosure-bar {
-    padding: 0.38rem 0;
-    font-size: 0.74rem;
-    line-height: 1.35;
-  }
-
-  .disclosure-badge {
-    display: none;
-  }
-
   .header-inner {
     min-height: 60px;
     gap: 0.5rem;
@@ -2061,7 +1997,30 @@ p {
   .hero-subtitle {
     font-size: 0.98rem;
     color: #e2e8f0;
-    margin-bottom: 1.05rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .hero-countdown-inline {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.45rem 0.65rem;
+    padding: 0.48rem 0.72rem;
+    margin-bottom: 0.95rem;
+  }
+
+  .hero-countdown-inline__label {
+    font-size: 0.7rem;
+  }
+
+  .countdown-box {
+    width: 31px;
+    height: 28px;
+    font-size: 0.85rem;
+  }
+
+  .countdown-sep {
+    line-height: 26px;
+    font-size: 0.82rem;
   }
 
   .hero-ctas {
@@ -2076,10 +2035,6 @@ p {
     padding: 0.76rem 0.45rem;
     font-size: clamp(0.78rem, 3.3vw, 0.88rem);
     white-space: nowrap;
-  }
-
-  .footer-countdown {
-    max-width: 280px;
   }
 
   .highlights-overlap-section {
