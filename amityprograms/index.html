@@ -84,7 +84,7 @@
   </header>
 
   <main>
-    <!-- Hero Section (Campus Image + Soft Text Shadow) -->
+    <!-- Hero Section (Campus Image + Soft Text Shadow + Countdown Card) -->
     <section class="hero" aria-labelledby="hero-heading">
       <div class="container hero-container">
         <div class="hero-content" data-reveal="up">
@@ -103,6 +103,36 @@
             <a href="#programmes" class="btn btn-hero-outline btn-lg">Explore Programmes</a>
           </div>
         </div>
+
+        <!-- Daily-Resetting Random Countdown Card -->
+        <aside class="hero-countdown-card" aria-label="Counselling Slot Countdown" data-reveal="up" data-reveal-delay="120">
+          <div class="countdown-ribbon">Counselling Slots</div>
+          <p class="countdown-title">Applications Closing Soon</p>
+
+          <div class="countdown-timer" role="timer" aria-live="off">
+            <div class="countdown-unit">
+              <span class="countdown-box" id="cd-days">01</span>
+              <span class="countdown-label">DAYS</span>
+            </div>
+            <span class="countdown-sep" aria-hidden="true">:</span>
+            <div class="countdown-unit">
+              <span class="countdown-box" id="cd-hours">18</span>
+              <span class="countdown-label">HRS</span>
+            </div>
+            <span class="countdown-sep" aria-hidden="true">:</span>
+            <div class="countdown-unit">
+              <span class="countdown-box" id="cd-mins">42</span>
+              <span class="countdown-label">MIN</span>
+            </div>
+            <span class="countdown-sep" aria-hidden="true">:</span>
+            <div class="countdown-unit">
+              <span class="countdown-box" id="cd-secs">19</span>
+              <span class="countdown-label">SEC</span>
+            </div>
+          </div>
+
+          <a href="#counselling-form" class="btn btn-crimson btn-block">Book your Slot Now!</a>
+        </aside>
       </div>
     </section>
 

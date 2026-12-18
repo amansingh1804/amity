@@ -468,7 +468,7 @@ p {
   min-height: clamp(500px, 50vw, 760px);
   padding: 3.5rem 0 7.75rem;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   background-color: #061634;
   background-image:
     linear-gradient(
@@ -487,10 +487,15 @@ p {
 
 .hero-container {
   width: min(1480px, calc(100% - 3rem));
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
 }
 
 .hero-content {
   max-width: 600px;
+  padding-bottom: 0.75rem;
 }
 
 .hero-title {
@@ -528,6 +533,104 @@ p {
   flex-wrap: wrap;
   gap: 0.9rem;
   margin-bottom: 0;
+}
+
+/* ==========================================================================
+   Hero Countdown Card
+   ========================================================================== */
+
+.hero-countdown-card {
+  width: min(350px, 100%);
+  background-color: rgba(255, 255, 255, 0.97);
+  color: var(--text-main);
+  border: 2px solid #b91c1c;
+  border-radius: 18px;
+  padding: 0 1.35rem 1.35rem;
+  text-align: center;
+  box-shadow: 0 20px 45px rgba(4, 12, 30, 0.35);
+  flex-shrink: 0;
+}
+
+.countdown-ribbon {
+  display: inline-block;
+  background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.38rem 1.15rem 0.45rem;
+  border-radius: 0 0 10px 10px;
+  margin-bottom: 0.85rem;
+}
+
+.countdown-title {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #b91c1c;
+  margin: 0 0 0.85rem;
+}
+
+.countdown-timer {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-bottom: 1.1rem;
+}
+
+.countdown-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.32rem;
+}
+
+.countdown-box {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 48px;
+  background: linear-gradient(180deg, #27272a 0%, #111827 100%);
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.22);
+}
+
+.countdown-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-main);
+}
+
+.countdown-sep {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #334155;
+  line-height: 46px;
+}
+
+.btn-crimson {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  color: #ffffff;
+  border-color: #b91c1c;
+  padding: 0.82rem 1.25rem;
+  font-size: 0.96rem;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(185, 28, 28, 0.3);
+}
+
+.btn-crimson:hover:not(:disabled) {
+  background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+  box-shadow: 0 10px 24px rgba(185, 28, 28, 0.4);
 }
 
 /* ==========================================================================
@@ -1699,6 +1802,15 @@ p {
     display: flex;
   }
 
+  .hero-container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-countdown-card {
+    width: min(360px, 100%);
+  }
+
   .counselling-grid,
   .contact-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -1809,6 +1921,21 @@ p {
     width: 100%;
     padding: 0.78rem 1rem;
     font-size: 0.94rem;
+  }
+
+  .hero-countdown-card {
+    width: 100%;
+    padding: 0 1rem 1.1rem;
+  }
+
+  .countdown-box {
+    width: 48px;
+    height: 44px;
+    font-size: 1.2rem;
+  }
+
+  .countdown-sep {
+    line-height: 42px;
   }
 
   .highlights-overlap-section {

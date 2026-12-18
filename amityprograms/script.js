@@ -8,6 +8,88 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ------------------------------------------------------------------------
+  // 1B. Daily-Resetting Random Countdown Timer
+  // ------------------------------------------------------------------------
+  const cdDays = document.getElementById("cd-days");
+  const cdHours = document.getElementById("cd-hours");
+  const cdMins = document.getElementById("cd-mins");
+  const cdSecs = document.getElementById("cd-secs");
+
+  if (cdDays && cdHours && cdMins && cdSecs) {
+    const STORAGE_KEY = "megaryse_daily_countdown_v1";
+
+    function getLocalDateKey(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function generateDailyTarget(dateKey) {
+      const days = randInt(1, 2);
+      const hours = randInt(2, 22);
+      const mins = randInt(10, 58);
+      const secs = randInt(10, 58);
+      const durationMs = (((days * 24 + hours) * 60 + mins) * 60 + secs) * 1000;
+      const payload = { dateKey, targetTime: Date.now() + durationMs };
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch {
+        // Ignore storage restrictions in private browsing
+      }
+      return payload;
+    }
+
+    function loadDailyTarget() {
+      const todayKey = getLocalDateKey(new Date());
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (
+            parsed &&
+            parsed.dateKey === todayKey &&
+            typeof parsed.targetTime === "number" &&
+            parsed.targetTime > Date.now()
+          ) {
+            return parsed;
+          }
+        }
+      } catch {
+        // Fall back to fresh random target
+      }
+      return generateDailyTarget(todayKey);
+    }
+
+    let countdownState = loadDailyTarget();
+
+    function renderCountdown() {
+      const todayKey = getLocalDateKey(new Date());
+      if (countdownState.dateKey !== todayKey || countdownState.targetTime <= Date.now()) {
+        countdownState = generateDailyTarget(todayKey);
+      }
+
+      const diffSec = Math.max(0, Math.floor((countdownState.targetTime - Date.now()) / 1000));
+      const d = Math.floor(diffSec / 86400);
+      const h = Math.floor((diffSec % 86400) / 3600);
+      const m = Math.floor((diffSec % 3600) / 60);
+      const s = diffSec % 60;
+
+      cdDays.textContent = String(d).padStart(2, "0");
+      cdHours.textContent = String(h).padStart(2, "0");
+      cdMins.textContent = String(m).padStart(2, "0");
+      cdSecs.textContent = String(s).padStart(2, "0");
+    }
+
+    renderCountdown();
+    setInterval(renderCountdown, 1000);
+  }
+
+  // ------------------------------------------------------------------------
   // 2. Subtle Scroll-Reveal Animations (Never applied to Amity logo)
   // ------------------------------------------------------------------------
   const revealTargets = document.querySelectorAll("[data-reveal]");
