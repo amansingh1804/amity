@@ -495,6 +495,8 @@ document.addEventListener("DOMContentLoaded", () => {
         admissionForm.querySelector('input[name="contactChannel"]:checked')?.value || "Phone Call";
 
       const submitBtn = admissionForm.querySelector('button[type="submit"]');
+      const submitBtnLabel = submitBtn?.querySelector("span:first-child");
+      const originalBtnText = submitBtnLabel ? submitBtnLabel.textContent : "";
       const cityInput = document.getElementById("city");
 
       const formBody = new URLSearchParams({
@@ -511,18 +513,31 @@ document.addEventListener("DOMContentLoaded", () => {
       if (GOOGLE_SCRIPT_URL) {
         try {
           if (submitBtn) submitBtn.disabled = true;
-          await fetch(GOOGLE_SCRIPT_URL, {
+          if (submitBtnLabel) submitBtnLabel.textContent = "Submitting...";
+
+          const res = await fetch(GOOGLE_SCRIPT_URL, {
             method: "POST",
-            mode: "no-cors",
             body: formBody
           });
+
+          if (res.type !== "opaque") {
+            if (!res.ok) {
+              throw new Error(`HTTP ${res.status}`);
+            }
+            const json = await res.json();
+            if (json && json.status !== "success") {
+              throw new Error(json.message || "Sheet write failed");
+            }
+          }
         } catch (err) {
           console.error("Lead submission error:", err);
-          if (submitBtn) submitBtn.disabled = false;
           showToast("Could not submit right now. Please try Call or WhatsApp.");
           return;
         } finally {
           if (submitBtn) submitBtn.disabled = false;
+          if (submitBtnLabel && originalBtnText) {
+            submitBtnLabel.textContent = originalBtnText;
+          }
         }
       }
 
