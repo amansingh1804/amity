@@ -165,22 +165,22 @@ p {
 }
 
 /* ==========================================================================
-   Header & Navigation
+   Header & Navigation (Deep Navy Header for Gold MegaRyse Logo)
    ========================================================================== */
 
 .site-header {
   position: sticky;
   top: 0;
   z-index: 40;
-  background-color: rgba(255, 255, 255, 0.94);
+  background-color: rgba(6, 20, 46, 0.96);
   backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   transition: box-shadow 0.25s ease, background-color 0.25s ease;
 }
 
 .site-header.is-scrolled {
-  background-color: rgba(255, 255, 255, 0.98);
-  box-shadow: 0 8px 26px rgba(15, 23, 42, 0.08);
+  background-color: rgba(6, 20, 46, 0.99);
+  box-shadow: 0 10px 28px rgba(4, 12, 30, 0.28);
 }
 
 .header-inner {
@@ -188,7 +188,7 @@ p {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  min-height: 78px;
+  min-height: 76px;
 }
 
 .brand-lockup {
@@ -199,7 +199,7 @@ p {
 
 .brand-logo-primary {
   width: auto;
-  height: 62px;
+  height: 58px;
   object-fit: contain;
 }
 
@@ -211,9 +211,9 @@ p {
 
 .main-nav a {
   position: relative;
-  font-size: 0.94rem;
+  font-size: 0.93rem;
   font-weight: 600;
-  color: var(--text-muted);
+  color: #cbd5e1;
   padding: 0.35rem 0;
   transition: color 0.2s ease;
 }
@@ -225,7 +225,7 @@ p {
   right: 0;
   bottom: 0;
   height: 2px;
-  background-color: var(--brand-accent);
+  background-color: #f6c33b;
   border-radius: 2px;
   transform: scaleX(0);
   transform-origin: left;
@@ -234,7 +234,7 @@ p {
 
 .main-nav a:hover,
 .main-nav a.is-active {
-  color: var(--brand-primary);
+  color: #ffffff;
 }
 
 .main-nav a:hover::after,
@@ -252,36 +252,21 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.87rem;
+  font-size: 0.86rem;
   font-weight: 700;
-  color: var(--brand-primary);
-  background-color: var(--bg-indigo-soft);
-  border: 1px solid #c7d2fe;
-  padding: 0.5rem 0.9rem;
+  color: #f8fafc;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0.48rem 0.9rem;
   border-radius: 999px;
   white-space: nowrap;
   transition: background-color 0.2s ease, transform 0.2s var(--ease-out), border-color 0.2s ease;
 }
 
 .header-phone:hover {
-  background-color: #e0e7ff;
-  border-color: #a5b4fc;
+  background-color: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.45);
   transform: translateY(-1px);
-}
-
-/* Amity Online Logo: Strictly static, unmodified, clean solid white clear space */
-.partner-logo-wrap {
-  background-color: #ffffff;
-  padding: 8px 14px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-subtle);
-  flex-shrink: 0;
-}
-
-.brand-logo-partner {
-  width: auto;
-  height: 30px;
-  display: block;
 }
 
 .nav-toggle {
@@ -292,8 +277,8 @@ p {
   width: 42px;
   height: 42px;
   padding: 8px;
-  background: var(--bg-alt);
-  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: var(--radius-sm);
   cursor: pointer;
 }
@@ -302,14 +287,14 @@ p {
   display: block;
   width: 100%;
   height: 2px;
-  background: var(--text-main);
+  background: #ffffff;
   border-radius: 2px;
 }
 
 .mobile-menu {
-  background: var(--bg-surface);
-  border-top: 1px solid var(--border-subtle);
-  border-bottom: 1px solid var(--border-subtle);
+  background: #071632;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   padding: 1rem 0 1.25rem;
 }
 
@@ -321,8 +306,20 @@ p {
 
 .mobile-menu__inner a:not(.btn) {
   font-weight: 600;
-  color: var(--text-main);
+  color: #f1f5f9;
   padding: 0.35rem 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* ==========================================================================
@@ -417,6 +414,19 @@ p {
   border-color: #ffffff;
 }
 
+.btn-white {
+  background-color: #ffffff;
+  color: #09234f;
+  border-color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 8px 22px rgba(4, 12, 30, 0.28);
+}
+
+.btn-white:hover:not(:disabled) {
+  background-color: #f1f5f9;
+  color: #061634;
+}
+
 .btn-whatsapp {
   background-color: #16a34a;
   color: #ffffff;
@@ -442,186 +452,214 @@ p {
 }
 
 /* ==========================================================================
-   Hero Section (Full-Bleed Background Image + Cohesive Overlay)
+   Hero Section (Reference Layout + Campus Image + Amity Logo Only)
    ========================================================================== */
 
 .hero {
   position: relative;
-  min-height: 640px;
-  padding: 4rem 0 4.5rem;
+  min-height: 560px;
+  padding: 3.75rem 0 7rem;
   display: flex;
   align-items: center;
-  background-color: #0b1033;
+  background-color: #061634;
   background-image:
     linear-gradient(
-      100deg,
-      rgba(10, 15, 44, 0.93) 0%,
-      rgba(20, 26, 94, 0.80) 48%,
-      rgba(10, 15, 44, 0.48) 100%
+      90deg,
+      #061634 0%,
+      #061634 34%,
+      rgba(6, 22, 52, 0.9) 50%,
+      rgba(6, 22, 52, 0.32) 76%,
+      rgba(6, 22, 52, 0.14) 100%
     ),
-    url("./assets/hero-bg.jpg");
+    url("./assets/amity-campus-hero.jpg");
   background-size: cover;
-  background-position: center center;
+  background-position: right center;
   background-repeat: no-repeat;
   color: #ffffff;
 }
 
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1.18fr 0.82fr;
-  gap: 2.75rem;
-  align-items: center;
+.hero-container {
+  width: min(1480px, calc(100% - 3rem));
 }
 
-.partner-pill-row {
-  margin-bottom: 1.1rem;
+.hero-content {
+  max-width: 600px;
 }
 
-.partner-pill {
+.hero-amity-badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  background-color: rgba(255, 255, 255, 0.12);
-  color: #99f6e4;
-  border: 1px solid rgba(153, 246, 228, 0.35);
-  padding: 0.42rem 1rem;
-  border-radius: 999px;
-  font-size: 0.84rem;
-  font-weight: 600;
-  backdrop-filter: blur(8px);
+  background-color: #ffffff;
+  padding: 10px 16px;
+  border-radius: 10px;
+  margin-bottom: 1.4rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
 }
 
-.pulse-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: #2dd4bf;
-  box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.25);
+.hero-amity-logo {
+  height: 36px;
+  width: auto;
+  display: block;
 }
 
 .hero-title {
-  font-size: clamp(2.2rem, 4.1vw, 3.35rem);
+  font-size: clamp(2.3rem, 4.4vw, 3.65rem);
+  font-weight: 700;
   color: #ffffff;
-  margin-bottom: 1rem;
-  line-height: 1.1;
+  margin-bottom: 0;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.hero-accent-line {
+  width: 240px;
+  max-width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #ef4444 0%, #b91c1c 100%);
+  border-radius: 99px;
+  margin: 0.95rem 0 1.1rem;
 }
 
 .hero-subtitle {
-  font-size: 1.08rem;
-  color: #dbeafe;
-  max-width: 58ch;
-  margin-bottom: 1.35rem;
-}
-
-.hero-highlights {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 1.65rem;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 1.35rem;
-}
-
-.hero-highlights li {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.94rem;
-  font-weight: 500;
-  color: #f1f5f9;
-}
-
-.hero-check {
-  display: inline-grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background-color: rgba(13, 148, 136, 0.38);
-  border: 1px solid #5eead4;
-  color: #99f6e4;
-  font-size: 0.75rem;
-  font-weight: 700;
+  font-size: clamp(1.15rem, 1.8vw, 1.55rem);
+  font-weight: 400;
+  color: #e2e8f0;
+  line-height: 1.38;
+  max-width: 34ch;
+  margin-bottom: 1.65rem;
 }
 
 .hero-ctas {
   display: flex;
   flex-wrap: wrap;
   gap: 0.9rem;
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.15rem;
 }
 
-.hero-partner-box {
-  background-color: #ffffff;
-  color: var(--text-main);
-  border-radius: var(--radius-md);
-  padding: 1.1rem 1.35rem;
-  box-shadow: var(--shadow-md);
-  border-left: 5px solid var(--brand-accent);
-}
-
-.hero-logo-strip {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid var(--border-subtle);
-  margin-bottom: 0.75rem;
-}
-
-.hero-logo-strip__item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.strip-label {
-  font-size: 0.68rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--text-light);
-  white-space: nowrap;
-}
-
-.strip-logo-megaryse {
-  height: 58px;
-  width: auto;
-  object-fit: contain;
-}
-
-/* Amity Online Logo: Static, unmodified, generous clear space on white (no inner border box) */
-.amity-clearspace-box {
-  background-color: #ffffff;
-  padding: 6px 10px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.strip-logo-amity {
-  height: 28px;
-  width: auto;
-  display: block;
-}
-
-.strip-divider {
-  width: 1px;
-  height: 52px;
-  background-color: var(--border-subtle);
-}
-
-.hero-disclosure-text {
+.hero-aggregator-note {
   margin: 0;
   font-size: 0.86rem;
-  line-height: 1.48;
-  color: var(--text-muted);
+  color: #cbd5e1;
+  max-width: 52ch;
 }
 
-.hero-disclosure-text strong {
-  color: var(--brand-primary);
+/* ==========================================================================
+   Overlapping 4 Crimson Credential Cards & New Counselling Section
+   ========================================================================== */
+
+.highlights-overlap-section {
+  position: relative;
+  z-index: 10;
+  padding: 0 0 3.5rem;
+  background-color: var(--bg-page);
+}
+
+.metrics-grid--overlap {
+  margin-top: -68px;
+}
+
+.metric-card--crimson {
+  background: linear-gradient(155deg, #e11d48 0%, #b91c1c 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 18px 36px rgba(185, 28, 28, 0.25);
+}
+
+.metric-card--crimson:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 24px 44px rgba(185, 28, 28, 0.34);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.metric-card--crimson .metric-icon {
+  background-color: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.metric-card--crimson:hover .metric-icon {
+  background-color: #ffffff;
+  color: #b91c1c;
+}
+
+.metric-card--crimson h3 {
+  color: #ffffff;
+}
+
+.metric-card--crimson .verify-tag {
+  background-color: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.metric-card--crimson .placeholder-copy {
+  background-color: rgba(15, 23, 42, 0.22);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #fee2e2;
+}
+
+.counselling-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 2.75rem;
+  align-items: center;
+}
+
+.counselling-info h2 {
+  font-size: clamp(1.75rem, 2.8vw, 2.4rem);
+  color: var(--brand-dark);
+  margin-bottom: 0.85rem;
+}
+
+.counselling-lead {
+  font-size: 1.04rem;
+  color: var(--text-muted);
+  max-width: 52ch;
+  margin-bottom: 1.35rem;
+}
+
+.counselling-points {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.counselling-points li {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-weight: 600;
+  color: var(--text-main);
+  font-size: 0.96rem;
+}
+
+.point-check {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #fee2e2;
+  color: #b91c1c;
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.aggregator-callout {
+  background-color: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid #dc2626;
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.15rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  box-shadow: var(--shadow-sm);
+}
+
+.aggregator-callout strong {
+  color: var(--brand-dark);
 }
 
 /* ==========================================================================
@@ -630,8 +668,7 @@ p {
 
 .lead-card {
   position: relative;
-  background-color: rgba(255, 255, 255, 0.98);
-  backdrop-filter: blur(14px);
+  background-color: #ffffff;
   color: var(--text-main);
   border: 1px solid rgba(255, 255, 255, 0.65);
   border-radius: var(--radius-lg);
@@ -1329,16 +1366,14 @@ p {
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.footer-logo-wrap {
-  display: inline-block;
-  background-color: #ffffff;
-  padding: 8px 16px;
-  border-radius: 12px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+.footer-logo-wrap--dark {
+  background-color: transparent;
+  padding: 0;
+  box-shadow: none;
 }
 
-.footer-logo-wrap img {
-  height: 54px;
+.footer-logo-wrap--dark img {
+  height: 70px;
   width: auto;
   object-fit: contain;
 }
@@ -1670,7 +1705,7 @@ p {
     display: flex;
   }
 
-  .hero-grid,
+  .counselling-grid,
   .contact-grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1727,15 +1762,7 @@ p {
   }
 
   .brand-logo-primary {
-    height: 38px;
-  }
-
-  .partner-logo-wrap {
-    padding: 4px 8px;
-  }
-
-  .brand-logo-partner {
-    height: 20px;
+    height: 44px;
   }
 
   .nav-toggle {
@@ -1746,51 +1773,46 @@ p {
 
   .hero {
     min-height: auto;
-    padding: 1.5rem 0 2.25rem;
+    padding: 1.75rem 0 2.25rem;
     background-image:
       linear-gradient(
         180deg,
-        rgba(10, 15, 44, 0.94) 0%,
-        rgba(20, 26, 94, 0.88) 55%,
-        rgba(10, 15, 44, 0.84) 100%
+        rgba(6, 22, 52, 0.92) 0%,
+        rgba(6, 22, 52, 0.84) 55%,
+        rgba(6, 22, 52, 0.92) 100%
       ),
-      url("./assets/hero-bg.jpg");
+      url("./assets/amity-campus-hero.jpg");
+    background-position: center center;
   }
 
-  .hero-grid {
-    gap: 1.4rem;
+  .hero-amity-badge {
+    padding: 7px 12px;
+    margin-bottom: 1rem;
   }
 
-  .partner-pill-row {
-    display: none;
+  .hero-amity-logo {
+    height: 26px;
   }
 
   .hero-title {
-    font-size: 1.72rem;
-    line-height: 1.15;
-    margin-bottom: 0.65rem;
+    font-size: 1.95rem;
+    line-height: 1.12;
+  }
+
+  .hero-accent-line {
+    width: 170px;
+    margin: 0.7rem 0 0.8rem;
   }
 
   .hero-subtitle {
-    font-size: 0.94rem;
-    line-height: 1.5;
-    margin-bottom: 0.9rem;
-  }
-
-  .hero-highlights {
-    flex-direction: column;
-    gap: 0.42rem;
-    margin-bottom: 1.1rem;
-  }
-
-  .hero-highlights li {
-    font-size: 0.86rem;
+    font-size: 1.04rem;
+    margin-bottom: 1.15rem;
   }
 
   .hero-ctas {
     flex-direction: column;
     gap: 0.55rem;
-    margin-bottom: 1.15rem;
+    margin-bottom: 0.9rem;
   }
 
   .hero-ctas .btn {
@@ -1799,43 +1821,16 @@ p {
     font-size: 0.94rem;
   }
 
-  .hero-partner-box {
-    padding: 0.85rem 0.95rem;
-  }
-
-  .hero-logo-strip {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: nowrap;
-    gap: 0.65rem;
-    padding-bottom: 0.65rem;
-    margin-bottom: 0.65rem;
-  }
-
-  .strip-label {
-    font-size: 0.62rem;
-  }
-
-  .strip-logo-megaryse {
-    height: 46px;
-  }
-
-  .amity-clearspace-box {
-    padding: 4px 6px;
-  }
-
-  .strip-logo-amity {
-    height: 22px;
-  }
-
-  .strip-divider {
-    height: 38px;
-  }
-
-  .hero-disclosure-text {
+  .hero-aggregator-note {
     font-size: 0.78rem;
-    line-height: 1.42;
+  }
+
+  .highlights-overlap-section {
+    padding: 1.5rem 0 2.5rem;
+  }
+
+  .metrics-grid--overlap {
+    margin-top: 0;
   }
 
   .lead-card__inner {
